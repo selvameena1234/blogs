@@ -1,0 +1,22 @@
+    {% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" type="text/css" href="{% static 'blog/style.css' %}">
+
+
+    <title>Add Blog</title>
+</head>
+<body>
+    <h1>Add Blog</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <br><br>
+        <button type="submit">Add</button>
+    </form>
+    <br><br>
+    <a href="{% url 'blog_list' %}">Back to Blog List</a>
+</body>
+</html>
